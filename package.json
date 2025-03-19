@@ -1,0 +1,35 @@
+{
+    "type": "module",
+    "name": "final-project-majesticseagull26",
+    "version": "1.0.0",
+    "description": "The content below is an example project proposal / requirements document. Replace the text below the lines marked \"**TODO**\" with details specific to your project. Remove the \"TODO\" lines.",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/nyu-csci-ua-0467-001-002-spring-2025/final-project-MajesticSeagull26.git"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "bugs": {
+        "url": "https://github.com/nyu-csci-ua-0467-001-002-spring-2025/final-project-MajesticSeagull26/issues"
+    },
+    "homepage": "https://github.com/nyu-csci-ua-0467-001-002-spring-2025/final-project-MajesticSeagull26#readme",
+    "dependencies": {
+        "dotenv": "^16.4.7",
+        "express": "^4.21.2",
+        "hbs": "^4.2.0",
+        "mongo-sanitize": "^1.1.0",
+        "passport": "^0.7.0",
+        "passport-local": "^1.0.0",
+        "uuid": "^11.1.0"
+    },
+    "devDependencies": {
+        "chai": "^5.2.0",
+        "mocha": "^11.1.0",
+        "nodemon": "^3.1.9"
+    }
+}
