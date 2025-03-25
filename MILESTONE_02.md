@@ -22,7 +22,7 @@ http://localhost:3000/profile
 
 URL to github that shows line of code where research topic(s) are used / implemented
 --- 
-(TODO: add link to github url that shows line or lines of code that demonstrate in progress work on at least one research topic)
+https://github.com/nyu-csci-ua-0467-001-002-spring-2025/final-project-deployment-MajesticSeagull26/blob/f703637a3070275cb7095625ff913655cf8f26de/src/auth.mjs#L1-L34
 
 References 
 ---
