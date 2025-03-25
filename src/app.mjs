@@ -1,3 +1,4 @@
+import './config.mjs'
 import express from "express";
 import session from "express-session";
 import path from "path";
@@ -82,6 +83,6 @@ app.get("/profile", (req, res) => {
     res.render("profile", { user: req.user });
 });
 
-app.listen(3000, () => {
-    console.log(`Server running at http://localhost:3000`);
+app.listen(process.env.PORT ?? 3000, () => {
+    console.log(`Server running at ${process.env.PORT}`);
 });

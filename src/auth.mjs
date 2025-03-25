@@ -1,3 +1,4 @@
+import './config.mjs'
 import { User } from "./db.mjs";
 import bcrypt from "bcryptjs";
 
