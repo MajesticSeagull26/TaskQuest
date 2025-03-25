@@ -100,12 +100,15 @@ Site map for the pages. User must first login to get access to the profile and t
 -   (3 points) Unit Testing with Mocha
     - Mocha is a testing framework for running backend tests in Node.js applications.
     - This would allow me to detect bugs by verifying backend logic and ensure that the critical features work before deployment.
--   (4 points) Authentication with passport or firebase
+-   (3-4 points) Authentication with passport or firebase
     - Passport.js and Firebase are middlewares for authentication in Express applications.
     - Using these middlewares will allow secure login and user authentication and improves security.
--   (1 point) Input validation with express validator
-    - Express Validator is a middleware that ensures user input is valid and secure before being processed.
-    - This would help prevent bad data from being submitted (ex: empty username), improving user experience by providing clear error messages when inputs are incorrect.
+-   (2 points) Nodemailer or SendGrid API for email notifications for task reminders
+    - Nodemail and SendGrid enables TaskQuest to automatically send email reminders to users when a task is due.
+    - This will enhance TaskQuest by notifying users when important tasks are approaching deadlines
+-   (1 point, implement if have time) express-validator
+    - express-validator is a middleware that allows me to validate and sanitize user input in Express apps.
+    - In TaskQuest, it is used to validate registration and login input, ensuring fields like email and password meet the required format and length before proceeding.
 
 10 points total
 

@@ -19,10 +19,14 @@
     },
     "homepage": "https://github.com/nyu-csci-ua-0467-001-002-spring-2025/final-project-MajesticSeagull26#readme",
     "dependencies": {
+        "bcryptjs": "^3.0.2",
+        "cookie-parser": "^1.4.7",
         "dotenv": "^16.4.7",
         "express": "^4.21.2",
+        "express-session": "^1.18.1",
         "hbs": "^4.2.0",
         "mongo-sanitize": "^1.1.0",
+        "mongoose": "^8.12.2",
         "passport": "^0.7.0",
         "passport-local": "^1.0.0",
         "uuid": "^11.1.0"

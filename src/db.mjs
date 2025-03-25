@@ -1,6 +1,10 @@
-import mongoose from "mongoose";
+import mongoose, { Schema } from "mongoose";
 import { v4 as uuidv4 } from "uuid";
+import bcrypt from "bcryptjs";
+import dotenv from "dotenv";
+dotenv.config();
 
+mongoose.connect(process.env.DSN);
 const UserSchema = new mongoose.Schema(
     {
         username: { type: String, required: true, unique: true },
@@ -14,6 +18,9 @@ const UserSchema = new mongoose.Schema(
     { timestamps: true }
 );
 
+UserSchema.methods.comparePassword = function (candidate) {
+    return bcrypt.compare(candidate, this.password);
+};
 const TaskListSchema = new mongoose.Schema(
     {
         user: { type: Schema.Types.ObjectId, ref: "User", required: true },
