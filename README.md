@@ -116,5 +116,6 @@ Site map for the pages. User must first login to get access to the profile and t
 
 ## Annotations / References Used
 
-(**TODO**: list any tutorials/references/etc. that you've based your code off of)
+Passport documentations: https://www.passportjs.org/
+Passport tutorial made by github users: https://github.com/jwalton/passport-api-docs 
 
