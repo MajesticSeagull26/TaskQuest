@@ -1,11 +1,11 @@
-import './config.mjs';
+import "./config.mjs";
 import mongoose, { Schema } from "mongoose";
 import { v4 as uuidv4 } from "uuid";
 import bcrypt from "bcryptjs";
-import dotenv from "dotenv";
-dotenv.config();
 
-mongoose.connect(process.env.DSN);
+mongoose.connect(
+    "mongodb+srv://wt2187:<db_password>@cluster0.icgupep.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0"
+);
 const UserSchema = new mongoose.Schema(
     {
         username: { type: String, required: true, unique: true },
