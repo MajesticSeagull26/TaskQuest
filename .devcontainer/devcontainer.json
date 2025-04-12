@@ -3,5 +3,9 @@
     "remoteEnv": {
         "PORT": "${PORT}",
         "DSN": "${DSN}"
-    }
+    },
+    "postStartCommand": "npx --yes pm2 start app.mjs"
 }
+
+
+
