@@ -1,0 +1,9 @@
+<h1>Add Task List</h1>
+{{#if error}}
+<p style="color: red;">{{error}}</p>
+{{/if}}
+<form action="/tasklist" method="POST">
+    <label for="title">Task List Title:</label>
+    <input type="text" id="title" name="title" required>
+    <button type="submit">Create Task List</button>
+</form>

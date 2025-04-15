@@ -2,7 +2,7 @@
     "updateContentCommand": "npm install",
     "postStartCommand": "npx --yes pm2 start src/app.mjs ",
     "remoteEnv": {
-       "PORT": "${PORT}",
-       "DSN": "${DSN}"
+        "PORT": "${PORT}",
+        "DSN": "${DSN}"
     }
-  }
+}

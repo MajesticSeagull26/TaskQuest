@@ -1,5 +1,5 @@
 import './config.mjs'
-import { User } from "./db.mjs";
+import { User, TaskList, Task } from "./db.mjs";
 import bcrypt from "bcryptjs";
 
 export async function register(username, email, password) {
