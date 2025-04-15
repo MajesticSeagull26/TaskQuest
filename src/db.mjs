@@ -52,7 +52,6 @@ const TaskSchema = new mongoose.Schema(
         },
         xp_reward: { type: Number, required: true },
         due_date: { type: Date, required: false },
-        time: { type: String, required: false },
         completed: { type: Boolean, default: false },
     },
     { timestamps: true }

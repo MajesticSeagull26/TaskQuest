@@ -151,7 +151,6 @@ app.post("/task", ensureAuthenticated, async (req, res) => {
             difficulty: difficulty,
             xp_reward: xp_reward,
             due_date: req.body.due_date,
-            time: req.body.time,
         });
         await newTask.save();
         await TaskList.findByIdAndUpdate(req.body.taskListId, {
