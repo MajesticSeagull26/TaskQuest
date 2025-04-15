@@ -9,9 +9,9 @@ import configurePassport from "./passport-config.mjs";
 import cookieParser from "cookie-parser";
 import * as auth from "./auth.mjs";
 import sanitize from "mongo-sanitize";
-/* import { body, validationResult } from "express-validator"; */
 
 const app = express();
+export default app;
 app.use(express.urlencoded({ extended: false }));
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
