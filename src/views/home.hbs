@@ -10,17 +10,58 @@
             <p>Hello, {{user.username}}!</p>
             <a href="/profile">Go to Profile</a>
             |
-            <a href = '/task'>Add a task</a>
+            <a href="/task">Add a Task</a>
             |
-            <a href = '/taskList'>Add a task list</a>
+            <a href="/tasklist">Add a Task List</a>
             |
             <a href="/logout">Logout</a>
+
+            {{#if taskLists.length}}
+                <h2>Your Task Lists</h2>
+                {{#each taskLists}}
+                    <div style="margin-bottom: 1rem; padding: 1rem; border: 1px solid #ccc;">
+                        <h3>{{this.title}}</h3>
+
+                        {{#if this.tasks.length}}
+                        <ul>
+                            {{#each this.tasks}}
+                            <li style="margin-bottom: 0.75rem;">
+                            <form action="/task/toggle" method="POST" style="display: inline;">
+                                <input type="hidden" name="taskId" value="{{_id}}">
+                                <input
+                                    type="checkbox"
+                                    onchange="this.form.submit()"
+                                    {{#if completed}}checked{{/if}}
+                                >
+                            </form>
+
+                            <strong>{{title}}</strong>
+
+                            <div style="margin-left: 1rem; font-size: 0.95em; color: #555;">
+                            <div><strong>Difficulty:</strong> <span>{{difficulty}}</span></div>
+                            {{#if description}}<div><strong>Description:</strong> <span>{{description}}</span></div>{{/if}}
+                            {{#if due_date}}<div><strong>Due:</strong> <span>{{due_date}}</span></div>{{/if}}
+                            {{#if time}}<div><strong>Time:</strong> <span>{{time}}</span></div>{{/if}}
+                            </div>
+                        </li>
+                        {{/each}}
+                        </ul>
+                        {{else}}
+                            <p>No tasks yet.</p>
+                        {{/if}}
+                    </div>
+                {{/each}}
+            {{else}}
+                <p>You don't have any task lists yet.</p>
+            {{/if}}
         {{else}}
             <p>You are not logged in.</p>
-            <p><a href="/login">Login</a>
+            <p>
+                <a href="/login">Login</a>
                 or
                 <a href="/register">Register</a>
-                here</p>
+                here
+            </p>
         {{/if}}
     </body>
 </html>

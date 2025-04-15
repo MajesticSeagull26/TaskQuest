@@ -36,8 +36,23 @@ function ensureAuthenticated(req, res, next) {
     }
     res.redirect("/login");
 }
-app.get("/", (req, res) => {
-    res.render("home", { user: req.user });
+app.get("/", ensureAuthenticated, async (req, res) => {
+    try {
+        const taskLists = await TaskList.find({ user: req.user._id })
+            .populate("tasks")
+            .lean();
+
+        res.render("home", {
+            user: req.user,
+            taskLists,
+        });
+    } catch (err) {
+        console.error(err);
+        res.render("home", {
+            user: req.user,
+            error: "Failed to load tasks.",
+        });
+    }
 });
 
 app.get("/login", (req, res) => {
@@ -139,12 +154,34 @@ app.post("/task", ensureAuthenticated, async (req, res) => {
             time: req.body.time,
         });
         await newTask.save();
+        await TaskList.findByIdAndUpdate(req.body.taskListId, {
+            $push: { tasks: newTask._id }
+        });
         res.redirect("/");
     } catch (err) {
         console.error(err);
         res.render("addTask", { error: "Failed to create task" });
     }
 });
+app.post("/task/toggle", ensureAuthenticated, async (req, res) => {
+    try {
+      const task = await Task.findById(req.body.taskId);
+      if (!task) return res.redirect("/");
+      const xpChange = task.completed ? -task.xp_reward : task.xp_reward;
+      task.completed = !task.completed;
+      await task.save();
+      req.user.xp = Math.max(0, req.user.xp + xpChange);
+        while (req.user.xp >= 100) {
+        req.user.xp -= 100;
+        req.user.level += 1;
+      }
+      await req.user.save();
+      res.redirect("/");
+    } catch (err) {
+      res.status(500).send("Error toggling task completion");
+    }
+  });
+
 
 app.listen(process.env.PORT ?? 3000, () => {
     console.log(`Server running at ${process.env.PORT}`);
