@@ -1,67 +1,79 @@
+<!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <title>TaskQuest - Home</title>
-    </head>
-    <body>
-        <h1>Welcome to TaskQuest!</h1>
+<head>
+  <meta charset="UTF-8">
+  <title>TaskQuest - Home</title>
+  <link href="/output.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-50 min-h-screen p-6">
+  <div class="max-w-5xl mx-auto">
 
-        {{#if user}}
-            <p>Hello, {{user.username}}!</p>
-            <a href="/profile">Go to Profile</a>
-            |
-            {{#if taskLists.length}}
-                <a href="/task">Add a Task</a> |
-            {{/if}}
-            <a href="/tasklist">Add a Task List</a>
-            |
-            <a href="/logout">Logout</a>
+    <h1 class="text-4xl font-bold mb-6 text-center">Welcome to TaskQuest!</h1>
 
-            {{#if taskLists.length}}
-                <h2>Your Task Lists</h2>
-                {{#each taskLists}}
-                    <div style="margin-bottom: 1rem; padding: 1rem; border: 1px solid #ccc;">
-                        <h3>{{this.title}}</h3>
-
-                        {{#if this.tasks.length}}
-                        <ul>
-                            {{#each this.tasks}}
-                            <li style="margin-bottom: 0.75rem;">
-                            <form action="/task/toggle" method="POST" style="display: inline;">
-                                <input type="hidden" name="taskId" value="{{_id}}">
-                                <input
-                                    type="checkbox"
-                                    onchange="this.form.submit()"
-                                    {{#if completed}}checked{{/if}}
-                                >
-                            </form>
-
-                            <strong>{{title}}</strong>
-
-                            <div style="margin-left: 1rem; font-size: 0.95em; color: #555;">
-                            <div><strong>Difficulty:</strong> <span>{{difficulty}}</span></div>
-                            {{#if description}}<div><strong>Description:</strong> <span>{{description}}</span></div>{{/if}}
-                            {{#if due_date}}<div><strong>Due:</strong> <span>{{due_date}}</span></div>{{/if}}
-                            </div>
-                        </li>
-                        {{/each}}
-                        </ul>
-                        {{else}}
-                            <p>No tasks yet.</p>
-                        {{/if}}
-                    </div>
-                {{/each}}
-            {{else}}
-                <p>You don't have any task lists yet.</p>
-            {{/if}}
-        {{else}}
-            <p>You are not logged in.</p>
-            <p>
-                <a href="/login">Login</a>
-                or
-                <a href="/register">Register</a>
-                here
-            </p>
+    {{#if user}}
+      <p class="text-center text-lg mb-4">Hello, {{user.username}}!</p>
+      <div class="flex justify-center flex-wrap gap-4 mb-8 text-sm">
+        <a href="/profile" class="text-blue-600 hover:underline">Profile</a>
+        {{#if taskLists.length}}
+        <a href="/task" class="text-blue-600 hover:underline">Add a Task</a>
         {{/if}}
-    </body>
+        <a href="/tasklist" class="text-blue-600 hover:underline">Add a Task List</a>
+        <a href="/logout" class="text-blue-600 hover:underline">Logout</a>
+      </div>
+<p class="text-center text-gray-600">Total XP left to earn: {{totalPendingXP}}</p>
+
+      {{#if taskLists.length}}
+        <h2 class="text-2xl font-semibold mb-4">Your Task Lists</h2>
+
+        <div class="space-y-6">
+          {{#each taskLists}}
+            <div class="bg-white p-6 rounded-lg shadow-md">
+              <h3 class="text-xl font-bold mb-4">{{this.title}}</h3>
+
+              {{#if this.tasks.length}}
+                <ul class="space-y-4">
+                  {{#each this.tasks}}
+                    <li class="flex items-start gap-4">
+                      <form action="/task/toggle" method="POST" class="inline">
+                        <input type="hidden" name="taskId" value="{{_id}}" />
+                        <input type="checkbox" onchange="this.form.submit()" {{#if completed}}checked{{/if}} class="h-5 w-5 text-blue-600">
+                      </form>
+
+                      <div>
+                        <p class="font-semibold">{{title}}</p>
+
+                        <div class="ml-4 text-sm text-gray-600 space-y-1">
+                          <div><strong>Difficulty:</strong> {{difficulty}}</div>
+                          {{#if description}}<div><strong>Description:</strong> {{description}}</div>{{/if}}
+                          {{#if due_date}}<div><strong>Due:</strong> {{due_date}}</div>{{/if}}
+                        </div>
+                      </div>
+                    </li>
+                  {{/each}}
+                </ul>
+              {{else}}
+                <p class="text-gray-500 text-sm">No tasks yet.</p>
+              {{/if}}
+            </div>
+          {{/each}}
+        </div>
+
+      {{else}}
+        <p class="text-center text-gray-500 mt-8">You don't have any task lists yet.</p>
+      {{/if}}
+
+    {{else}}
+      <div class="text-center">
+        <p class="text-gray-700 mb-4">You are not logged in.</p>
+        <div class="space-x-2">
+          <a href="/login" class="text-blue-600 hover:underline">Login</a>
+          <span>or</span>
+          <a href="/register" class="text-blue-600 hover:underline">Register</a>
+          here
+        </div>
+      </div>
+    {{/if}}
+
+  </div>
+</body>
 </html>

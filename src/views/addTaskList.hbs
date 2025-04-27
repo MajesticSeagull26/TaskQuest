@@ -1,11 +1,32 @@
-<h1>Add Task List</h1>
-{{#if error}}
-<p style="color: red;">{{error}}</p>
-{{/if}}
-<form action="/tasklist" method="POST">
-    <label for="title">Task List Title:</label>
-    <input type="text" id="title" name="title" required>
-    <button type="submit">Create Task List</button>
-</form>
-<a href="/" style="text-decoration: none;">Back to Home</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Task List</title>
+  <link href="/output.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+  <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-lg">
+    <h1 class="text-2xl font-bold text-center mb-6">Add New Task List</h1>
 
+    {{#if error}}
+    <p class="text-red-500 text-center mb-4">{{error}}</p>
+    {{/if}}
+
+    <form action="/tasklist" method="POST" class="space-y-4">
+      <div>
+        <label class="block text-gray-700 mb-2">Task List Title</label>
+        <input type="text" name="title" required class="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-indigo-400">
+      </div>
+
+      <button type="submit" class="w-full bg-indigo-500 text-white py-2 rounded-md hover:bg-indigo-600 transition">
+        Create Task List
+      </button>
+    </form>
+
+    <div class="mt-6 text-center">
+      <a href="/" class="text-blue-500 hover:underline">← Back to Home</a>
+    </div>
+  </div>
+</body>
+</html>

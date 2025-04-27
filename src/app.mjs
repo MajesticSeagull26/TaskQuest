@@ -30,6 +30,20 @@ configurePassport(passport);
 app.use(passport.initialize());
 app.use(passport.session());
 
+export class TaskXPManager {
+    constructor(user) {
+        this.user = user;
+    }
+
+    adjustXP(xpChange) {
+        this.user.xp = Math.max(0, this.user.xp + xpChange);
+        while (this.user.xp >= 100) {
+            this.user.xp -= 100;
+            this.user.level += 1;
+        }
+    }
+}
+
 function ensureAuthenticated(req, res, next) {
     if (req.isAuthenticated()) {
         return next();
@@ -38,14 +52,22 @@ function ensureAuthenticated(req, res, next) {
 }
 app.get("/", ensureAuthenticated, async (req, res) => {
     try {
-        const taskLists = await TaskList.find({ user: req.user._id })
-            .populate("tasks")
-            .lean();
-
+        const taskLists = await TaskList.find({ user: req.user._id }).populate("tasks").lean();
+        let totalPendingXP = 0;
+        taskLists.forEach((list) => {
+            totalPendingXP += list.tasks.reduce((sum, task) => {
+                if (!task.completed) {
+                    return sum + task.xp_reward;
+                }
+                return sum;
+            }, 0);
+        });
         res.render("home", {
             user: req.user,
             taskLists,
+            totalPendingXP
         });
+        
     } catch (err) {
         console.error(err);
         res.render("home", {
@@ -154,7 +176,7 @@ app.post("/task", ensureAuthenticated, async (req, res) => {
         });
         await newTask.save();
         await TaskList.findByIdAndUpdate(req.body.taskListId, {
-            $push: { tasks: newTask._id }
+            $push: { tasks: newTask._id },
         });
         res.redirect("/");
     } catch (err) {
@@ -164,23 +186,19 @@ app.post("/task", ensureAuthenticated, async (req, res) => {
 });
 app.post("/task/toggle", ensureAuthenticated, async (req, res) => {
     try {
-      const task = await Task.findById(req.body.taskId);
-      if (!task) return res.redirect("/");
-      const xpChange = task.completed ? -task.xp_reward : task.xp_reward;
-      task.completed = !task.completed;
-      await task.save();
-      req.user.xp = Math.max(0, req.user.xp + xpChange);
-        while (req.user.xp >= 100) {
-        req.user.xp -= 100;
-        req.user.level += 1;
-      }
-      await req.user.save();
-      res.redirect("/");
+        const task = await Task.findById(req.body.taskId);
+        if (!task) return res.redirect("/");
+        const xpChange = task.completed ? -task.xp_reward : task.xp_reward;
+        task.completed = !task.completed;
+        await task.save();
+        const xpManager = new TaskXPManager(req.user);
+        xpManager.adjustXP(xpChange);
+        await req.user.save();
+        res.redirect("/");
     } catch (err) {
-      res.status(500).send("Error toggling task completion");
+        res.status(500).send("Error toggling task completion");
     }
-  });
-
+});
 
 app.listen(process.env.PORT ?? 3000, () => {
     console.log(`Server running at ${process.env.PORT}`);

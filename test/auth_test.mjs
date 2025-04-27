@@ -13,14 +13,14 @@ describe("auth.register", function () {
   after(async () => {
     await mongoose.disconnect();
   });
-  it("create a new user", async () => {
+  it("should create a new user", async () => {
     const user = await register("unit_test_user", "test@unit.com", "secret123");
     expect(user).to.have.property("username", "unit_test_user");
     expect(user).to.have.property("email", "test@unit.com");
     expect(user.password).to.not.equal("secret123");
   });
 
-  it("duplicate username", async () => {
+  it("should not allow duplicate username", async () => {
     try {
       await register("unit_test_user", "dupe@unit.com", "anotherpassword");
     } catch (err) {
