@@ -5,7 +5,7 @@
   <title>TaskQuest - Home</title>
   <link href="/output.css" rel="stylesheet" />
 </head>
-<body class="bg-gray-50 min-h-screen p-6">
+<body class="bg-[#e3ecfa] min-h-screen p-6">
   <div class="max-w-5xl mx-auto">
 
     <h1 class="text-4xl font-bold mb-6 text-center">Welcome to TaskQuest!</h1>
@@ -27,7 +27,7 @@
 
         <div class="space-y-6">
           {{#each taskLists}}
-            <div class="bg-white p-6 rounded-lg shadow-md">
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md">
               <h3 class="text-xl font-bold mb-4">{{this.title}}</h3>
 
               {{#if this.tasks.length}}
