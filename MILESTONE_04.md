@@ -15,11 +15,11 @@ https://github.com/nyu-csci-ua-0467-001-002-spring-2025/final-project-deployment
 
 URL for deployed site 
 ---
-https://redesigned-winner-4jv7xq457jjwcqrxq-3000.app.github.dev/
+https://congenial-couscous-v6rvxp49vgr6fwq5g-3000.app.github.dev/
 
 URL for form 1 (from previous milestone) 
 ---
-https://redesigned-winner-4jv7xq457jjwcqrxq-3000.app.github.dev/register
+https://congenial-couscous-v6rvxp49vgr6fwq5g-3000.app.github.dev/register
 
 Special Instructions for Form 1
 ---
@@ -30,7 +30,7 @@ Username must be at least 5 characters long and password must be at least 8 char
 
 URL for form 2 (for current milestone)
 ---
-https://redesigned-winner-4jv7xq457jjwcqrxq-3000.app.github.dev/tasklist
+https://congenial-couscous-v6rvxp49vgr6fwq5g-3000.app.github.dev/tasklist
 
 Special Instructions for Form 2
 ---
@@ -38,7 +38,7 @@ N/A
 
 URL for form 3 (from previous milestone) 
 ---
-https://redesigned-winner-4jv7xq457jjwcqrxq-3000.app.github.dev/task
+https://congenial-couscous-v6rvxp49vgr6fwq5g-3000.app.github.dev/task
 
 Special Instructions for Form 3
 ---
