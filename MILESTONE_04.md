@@ -63,9 +63,9 @@ https://github.com/nyu-csci-ua-0467-001-002-spring-2025/final-project-deployment
 
 Description of research topics with points
 ---
-* Passport.mjs (5 points) – Implemented local strategy authentication by setting up passport-config.mjs, creating a custom strategy to validate users using MongoDB, and managing user sessions with serializeUser and deserializeUser.
-* Mocha unit testing (3 points) - Wrote unit tests to verify key functionalities such as user registration (including validation of duplicate usernames) and XP management logic. 
-* TailwindCSS (2 points) - Integrated TailwindCSS for styling by compiling a custom output.css using the Tailwind CLI. Applied utility classes directly in Handlebars templates to create a responsive design.
+* Passport.mjs – Implemented local strategy authentication by setting up passport-config.mjs, creating a custom strategy to validate users using MongoDB, and managing user sessions with serializeUser and deserializeUser.
+* Mocha unit testing - Wrote unit tests to verify key functionalities such as user registration (including validation of duplicate usernames) and XP management logic. 
+* TailwindCSS - Integrated TailwindCSS for styling by compiling a custom output.css using the Tailwind CLI. Applied utility classes directly in Handlebars templates to create a responsive design.
 
 Links to github line number(s) for research topics described above (one link per line)
 ---
@@ -82,4 +82,3 @@ Attributions
 * https://www.passportjs.org/tutorials/password/ - Passport.js tutorial for username/password login
 * https://mochajs.org/ - Mocha offical documentations
 * https://medium.com/swlh/intro-to-javascript-testing-with-mocha-1366dad9b973 - Introduction to mocha testing
-* Previous hw that uses mocha for unit testing
