@@ -89,22 +89,19 @@ An Example of Tasks:
 
 ## Research Topics
 
--   (2 points) Tailwind CSS
+-   Tailwind CSS
     - Tailwind CSS is a CSS framework that helps with building responsive designs.
     - This would speed up my development by eliminating the need to write custom CSS
--   (3 points) Unit Testing with Mocha
+-   Unit Testing with Mocha
     - Mocha is a testing framework for running backend tests in Node.js applications.
     - This would allow me to detect bugs by verifying backend logic and ensure that the critical features work before deployment.
--   (5 points) Authentication with passport
+-   Authentication with passport
     - Passport.js are middlewares for authentication in Express applications.
     - Using these middlewares will allow secure login and user authentication and improves security.
--   (2 points) Nodemailer or SendGrid API for email notifications for task reminders (implements if have time)
+-   Nodemailer or SendGrid API for email notifications for task reminders (implements if have time)
     - Nodemail and SendGrid enables TaskQuest to automatically send email reminders to users when a task is due.
     - This will enhance TaskQuest by notifying users when important tasks are approaching deadlines
 
-10 points total
-
-## [Link to Initial Main Project File](app.mjs)
 
 ## Annotations / References Used
 
