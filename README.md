@@ -75,11 +75,6 @@ An Example of Tasks:
 ![list](documentation/profile.png)
 /profile - page for user to see their profile and acheivements
 
-## Site map
-
-![list create](documentation/sitemap.jpeg)
-Site map for the pages. User must first login to get access to the profile and task list pages. User can traverse between profile and task list page.
-
 
 ## User Stories or Use Cases
 
