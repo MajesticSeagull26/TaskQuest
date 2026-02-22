@@ -2,74 +2,112 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TaskQuest - Home</title>
   <link href="/output.css" rel="stylesheet" />
+  <link href="/styles.css" rel="stylesheet" />
 </head>
-<body class="bg-[#e3ecfa] min-h-screen p-6">
-  <div class="max-w-5xl mx-auto">
-
-    <h1 class="text-4xl font-bold mb-6 text-center">Welcome to TaskQuest!</h1>
-
-    {{#if user}}
-      <p class="text-center text-lg mb-4">Hello, {{user.username}}!</p>
-      <div class="flex justify-center flex-wrap gap-4 mb-8 text-sm">
-        <a href="/profile" class="text-blue-600 hover:underline">Profile</a>
-        {{#if taskLists.length}}
-        <a href="/task" class="text-blue-600 hover:underline">Add a Task</a>
-        {{/if}}
-        <a href="/tasklist" class="text-blue-600 hover:underline">Add a Task List</a>
-        <a href="/logout" class="text-blue-600 hover:underline">Logout</a>
+<body class="bg-modern min-h-screen">
+  <!-- Navigation -->
+  {{#if user}}
+  <nav class="nav-modern sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <h1 class="text-2xl font-bold text-blue-600">TaskQuest</h1>
+        <div class="flex items-center gap-4 flex-wrap">
+          <a href="/profile" class="nav-link text-gray-700 font-medium">Profile</a>
+          {{#if taskLists.length}}
+          <a href="/task" class="nav-link text-gray-700 font-medium">Add Task</a>
+          {{/if}}
+          <a href="/tasklist" class="nav-link text-gray-700 font-medium">Add List</a>
+          <a href="/logout" class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition font-medium">Logout</a>
+        </div>
       </div>
-<p class="text-center text-gray-600">Total XP left to earn: {{totalPendingXP}}</p>
+    </div>
+  </nav>
+  {{/if}}
+
+  <div class="max-w-5xl mx-auto px-6 py-8 animate-fade-in">
+    {{#if user}}
+      <div class="text-center mb-8">
+        <h1 class="text-5xl font-bold text-gray-800 mb-4">Welcome back, {{user.username}}!</h1>
+        <div class="flex justify-center items-center gap-4 flex-wrap">
+          <div class="level-badge">Level {{user.level}}</div>
+          <div class="xp-badge">{{user.xp}} XP</div>
+          <div class="xp-badge" style="background: #06b6d4;">{{totalPendingXP}} XP Available</div>
+        </div>
+      </div>
 
       {{#if taskLists.length}}
-        <h2 class="text-2xl font-semibold mb-4">Your Task Lists</h2>
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">Your Task Lists</h2>
 
         <div class="space-y-6">
           {{#each taskLists}}
-            <div class="bg-gray-50 p-6 rounded-lg shadow-md">
-              <h3 class="text-xl font-bold mb-4">{{this.title}}</h3>
+            <div class="card-modern p-6">
+              <h3 class="text-2xl font-bold mb-6 text-gray-800">
+                {{this.title}}
+              </h3>
 
               {{#if this.tasks.length}}
-                <ul class="space-y-4">
+                <ul class="space-y-3">
                   {{#each this.tasks}}
-                    <li class="flex items-start gap-4">
-                      <form action="/task/toggle" method="POST" class="inline">
-                        <input type="hidden" name="taskId" value="{{_id}}" />
-                        <input type="checkbox" onchange="this.form.submit()" {{#if completed}}checked{{/if}} class="h-5 w-5 text-blue-600">
-                      </form>
+                    <li class="task-card p-4 rounded-lg {{#if completed}}completed{{/if}}">
+                      <div class="flex items-start gap-4">
+                        <form action="/task/toggle" method="POST" class="mt-1">
+                          <input type="hidden" name="taskId" value="{{_id}}" />
+                          <input type="checkbox" onchange="this.form.submit()" {{#if completed}}checked{{/if}}>
+                        </form>
 
-                      <div>
-                        <p class="font-semibold">{{title}}</p>
-
-                        <div class="ml-4 text-sm text-gray-600 space-y-1">
-                          <div><strong>Difficulty:</strong> {{difficulty}}</div>
-                          {{#if description}}<div><strong>Description:</strong> {{description}}</div>{{/if}}
-                          {{#if due_date}}<div><strong>Due:</strong> {{due_date}}</div>{{/if}}
+                        <div class="flex-1">
+                          <div class="flex items-start justify-between gap-4 flex-wrap">
+                            <div class="flex-1">
+                              <p class="task-title font-semibold text-lg text-gray-800 mb-2">{{title}}</p>
+                              <div class="space-y-2 text-sm text-gray-600">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                  <span class="difficulty-{{difficulty}}">{{difficulty}}</span>
+                                  {{#if due_date}}
+                                  <span class="px-3 py-1 bg-blue-50 text-blue-700 rounded-full font-medium">Due: {{due_date}}</span>
+                                  {{/if}}
+                                </div>
+                                {{#if description}}
+                                <p class="text-gray-600 mt-2">{{description}}</p>
+                                {{/if}}
+                              </div>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </li>
                   {{/each}}
                 </ul>
               {{else}}
-                <p class="text-gray-500 text-sm">No tasks yet.</p>
+                <div class="empty-state">
+                  <p class="text-gray-500">No tasks yet. Add your first task!</p>
+                </div>
               {{/if}}
             </div>
           {{/each}}
         </div>
 
       {{else}}
-        <p class="text-center text-gray-500 mt-8">You don't have any task lists yet.</p>
+        <div class="card-modern p-12 text-center">
+          <div class="empty-state">
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">No task lists yet</h3>
+            <p class="text-gray-600 mb-6">Get started by creating your first task list!</p>
+            <a href="/tasklist" class="btn-modern inline-block">Create Task List</a>
+          </div>
+        </div>
       {{/if}}
 
     {{else}}
-      <div class="text-center">
-        <p class="text-gray-700 mb-4">You are not logged in.</p>
-        <div class="space-x-2">
-          <a href="/login" class="text-blue-600 hover:underline">Login</a>
-          <span>or</span>
-          <a href="/register" class="text-blue-600 hover:underline">Register</a>
-          here
+      <div class="flex items-center justify-center min-h-[60vh]">
+        <div class="card-modern p-12 text-center max-w-md w-full">
+          <h1 class="text-4xl font-bold mb-4 text-blue-600">Welcome to TaskQuest!</h1>
+          <p class="text-gray-600 mb-8 text-lg">Start your quest for productivity</p>
+          <div class="space-y-4">
+            <a href="/login" class="btn-modern block w-full text-center">Login</a>
+            <a href="/register" class="block w-full px-4 py-3 border-2 border-blue-500 text-blue-600 rounded-lg font-semibold hover:bg-blue-50 transition text-center">Create Account</a>
+          </div>
         </div>
       </div>
     {{/if}}

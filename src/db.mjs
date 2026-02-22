@@ -3,7 +3,15 @@ import mongoose, { Schema } from "mongoose";
 import { v4 as uuidv4 } from "uuid";
 import bcrypt from "bcryptjs";
 
-mongoose.connect(process.env.DSN);
+mongoose.connect(process.env.DSN).catch((err) => {
+    console.error("MongoDB connection error:", err.message);
+    console.error("\n⚠️  MongoDB is not running or connection string is incorrect.");
+    console.error("Please make sure:");
+    console.error("1. MongoDB is installed and running locally, OR");
+    console.error("2. You have a valid MongoDB Atlas connection string in your .env file");
+    console.error("3. Your .env file has: DSN=mongodb://localhost:27017/taskquest");
+    process.exit(1);
+});
 
 const UserSchema = new mongoose.Schema(
     {

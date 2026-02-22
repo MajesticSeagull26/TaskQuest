@@ -3,16 +3,19 @@ import { User, TaskList, Task } from "./db.mjs";
 import bcrypt from "bcryptjs";
 
 export async function register(username, email, password) {
-    if (username.length < 5 || password.length < 8) {
-        throw new Error("USERNAME OR PASSWORD TOO SHORT");
+    if (username.length < 5) {
+        throw new Error("Username must be at least 5 characters long");
+    }
+    if (password.length < 8) {
+        throw new Error("Password must be at least 8 characters long");
     }
     const existing = await User.findOne({ username });
     if (existing) {
-        throw new Error("USERNAME ALREADY EXISTS");
+        throw new Error("Username already exists. Please choose a different username.");
     }
     const existingEmail = await User.findOne({ email });
     if (existingEmail) {
-        throw new Error("EMAIL ALREADY EXISTS");
+        throw new Error("Email already exists. Please use a different email address.");
     }
     const salt = bcrypt.genSaltSync(10);
     const hash = bcrypt.hashSync(password, salt);

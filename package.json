@@ -6,8 +6,9 @@
     "main": "index.js",
     "scripts": {
         "test": "mocha",
-        "build:css": "npx @tailwindcss/cli -i ./src/public/styles.css -o ./src/public/output.css --watch"
-
+        "build:css": "npx @tailwindcss/cli -i ./src/public/styles.css -o ./src/public/output.css --watch",
+        "start": "node src/app.mjs",
+        "dev": "nodemon src/app.mjs"
     },
     "repository": {
         "type": "git",

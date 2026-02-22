@@ -123,7 +123,8 @@ app.get("/profile", (req, res) => {
     if (!req.isAuthenticated()) {
         return res.redirect("/login");
     }
-    res.render("profile", { user: req.user });
+    const userInitial = req.user.username ? req.user.username.charAt(0).toUpperCase() : 'U';
+    res.render("profile", { user: req.user, userInitial });
 });
 app.get("/tasklist", ensureAuthenticated, (req, res) => {
     res.render("addTaskList");
