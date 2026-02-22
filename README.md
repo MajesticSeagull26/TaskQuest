@@ -59,23 +59,6 @@ An Example of Tasks:
 ```
 ## [Link to Commented First Draft Schema](db.mjs)
 
-
-## Wireframes
-
-/list/create - page for creating a new shopping list
-
-![list create](documentation/main.png)
-
-/main - page showing all the tasks per list. Also allows user to go to other task lists and add task lists.
-
-![list](documentation/login.png)
-
-/login - page for user login and signup
-
-![list](documentation/profile.png)
-/profile - page for user to see their profile and acheivements
-
-
 ## User Stories or Use Cases
 
 1. as non-registered user, I can register a new account with the site
